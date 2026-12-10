@@ -13,6 +13,10 @@ class CircleAreaTestCase(unittest.TestCase):
         """Проверяет площадь круга с нулевым радиусом."""
         self.assertEqual(area(0), 0)
 
+    def test_area_float(self):
+        """Проверяет площадь круга с дробным радиусом."""
+        self.assertAlmostEqual(area(0.5), math.pi / 4)
+
     @unittest.expectedFailure
     def test_area_negative(self):
         """Проверяет, что отрицательный радиус вызывает ошибку"""
@@ -28,4 +32,10 @@ class CirclePerimeterTestCase(unittest.TestCase):
     def test_perimeter_float(self):
         """Проверяет длину окружности с дробным радиусом."""
         self.assertAlmostEqual(perimeter(0.5), math.pi)
+
+    @unittest.expectedFailure
+    def test_perimeter_negative(self):
+        """Проверяет, что отрицательный радиус вызывает ошибку."""
+        with self.assertRaises(ValueError):
+            perimeter(-1)
 

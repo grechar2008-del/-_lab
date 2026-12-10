@@ -12,6 +12,12 @@ class TriangleAreaTestCase(unittest.TestCase):
         """Проверяет площадь треугольника с нулевой высотой."""
         self.assertEqual(area(10, 0), 0)
 
+    @unittest.expectedFailure
+    def test_area_negative(self):
+        """Проверяет, что отрицательное основание вызывает ошибку."""
+        with self.assertRaises(ValueError):
+            area(-10, 4)
+
 
 class TrianglePerimeterTestCase(unittest.TestCase):
     def test_perimeter(self):
@@ -21,6 +27,12 @@ class TrianglePerimeterTestCase(unittest.TestCase):
     def test_perimeter_float(self):
         """Проверяет периметр треугольника с дробными сторонами."""
         self.assertAlmostEqual(perimeter(1.1, 2.2, 3.3), 6.6)
+
+    @unittest.expectedFailure
+    def test_perimeter_string(self):
+        """Проверяет, что строки вместо сторон вызывают ошибку."""
+        with self.assertRaises(TypeError):
+            perimeter("3", "4", "5")
 
     @unittest.expectedFailure
     def test_perimeter_impossible(self):

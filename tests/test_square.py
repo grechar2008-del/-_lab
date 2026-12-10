@@ -16,11 +16,22 @@ class SquareAreaTestCase(unittest.TestCase):
         """Проверяет площадь квадрата с дробной стороной."""
         self.assertAlmostEqual(area(1.5), 2.25)
 
+    def test_area_string(self):
+        """Проверяет, что строка вместо стороны вызывает ошибку."""
+        with self.assertRaises(TypeError):
+            area("5")
+
 
 class SquarePerimeterTestCase(unittest.TestCase):
     def test_perimeter(self):
         """Проверяет периметр квадрата со стороной 5."""
         self.assertEqual(perimeter(5), 20)
+
+    @unittest.expectedFailure
+    def test_perimeter_string(self):
+        """Проверяет, что строка вместо стороны вызывает ошибку."""
+        with self.assertRaises(TypeError):
+            perimeter("5")
 
     @unittest.expectedFailure
     def test_perimeter_negative(self):

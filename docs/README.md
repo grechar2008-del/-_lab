@@ -19,6 +19,6 @@ Unit-тесты написаны на `unittest`. Для каждой фигур
 python3 -m unittest discover -s tests -v
 ```
 
-Результат: *Ran 20 tests — OK (expected failures=4)*.
+Результат: *Ran 28 tests — OK (expected failures=10)*.
 
 
